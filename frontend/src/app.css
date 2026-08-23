@@ -1,0 +1,1156 @@
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   APP
+============================================================ */
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.header {
+    background: #102a43;
+    color: white;
+    padding: 30px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 25px;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.header p {
+    margin: 0;
+    opacity: 0.85;
+    font-size: 15px;
+}
+
+.header button {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.primary-button {
+    background: #16a34a;
+    min-width: 170px;
+}
+
+.danger-button {
+    background: #dc2626;
+}
+
+.secondary-button {
+    background: #475569;
+}
+
+.success-button {
+    background: #16a34a;
+}
+
+.warning-button {
+    background: #d97706;
+}
+
+.info-button {
+    background: #0891b2;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-row button {
+    min-width: 130px;
+}
+
+
+/* ============================================================
+   STATUS
+============================================================ */
+
+.status-card {
+    margin: 25px 7%;
+    padding: 20px;
+
+    background: white;
+
+    border: 1px solid #dce3ec;
+    border-radius: 12px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+
+    gap: 20px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.status-card h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.status-card p {
+    margin: 6px 0 0;
+    color: #475569;
+}
+
+.status-message {
+    font-weight: 500;
+}
+
+.status-success {
+    color: #15803d !important;
+}
+
+.status-error {
+    color: #dc2626 !important;
+}
+
+.status-warning {
+    color: #b45309 !important;
+}
+
+
+/* ============================================================
+   WALLET
+============================================================ */
+
+.wallet-card {
+    margin: 25px 7%;
+
+    background: #e8f1ff;
+
+    border: 1px solid #c6dcff;
+    border-radius: 12px;
+
+    padding: 20px;
+}
+
+.wallet-card h2 {
+    margin-top: 0;
+}
+
+.wallet-card p {
+    margin-bottom: 5px;
+}
+
+.wallet-address {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    background: #111827;
+    color: #d1fae5;
+
+    padding: 12px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    margin: 5px 0 15px;
+}
+
+.contract-address {
+    background: #0f172a;
+}
+
+code {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    background: #111827;
+    color: #d1fae5;
+
+    padding: 9px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    margin: 5px 0 15px;
+}
+
+
+/* ============================================================
+   GENERAL CARD
+============================================================ */
+
+.card {
+    background: white;
+
+    border: 1px solid #dce3ec;
+    border-radius: 12px;
+
+    padding: 24px;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card h4 {
+    margin-bottom: 6px;
+}
+
+.muted {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.app > .card {
+    margin: 25px 7%;
+}
+
+
+/* ============================================================
+   REGISTRATION
+============================================================ */
+
+.registration-card {
+    margin: 25px 7%;
+}
+
+.registration-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.registration-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.registration-buttons button {
+    min-width: 140px;
+}
+
+
+/* ============================================================
+   DASHBOARD
+============================================================ */
+
+.dashboard {
+    margin: 25px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                320px,
+                1fr
+            )
+        );
+
+    gap: 20px;
+}
+
+.dashboard-card {
+    min-width: 0;
+}
+
+.dashboard-card.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ============================================================
+   DASHBOARD HEADERS
+============================================================ */
+
+.dashboard-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.dashboard-header h2,
+.dashboard-header h3 {
+    margin: 0;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   FORM
+============================================================ */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    margin: 7px 0;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: white;
+
+    color: #172033;
+
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(
+            37,
+            99,
+            235,
+            0.12
+        );
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+label {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #475569;
+}
+
+.form-help {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin-top: 3px;
+}
+
+
+/* ============================================================
+   RECORD FORM
+============================================================ */
+
+.record-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.record-form button {
+    margin-top: 8px;
+}
+
+
+/* ============================================================
+   RECORD LIST
+============================================================ */
+
+.record-list {
+    display: grid;
+    gap: 15px;
+}
+
+.record {
+    background: #f8fafc;
+
+    border: 1px solid #dce3ec;
+
+    border-radius: 9px;
+
+    padding: 17px;
+}
+
+.record h3,
+.record h4 {
+    margin-top: 0;
+}
+
+.record p {
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    margin: 7px 0;
+}
+
+.record code {
+    margin-bottom: 12px;
+}
+
+
+/* ============================================================
+   RECORD HEADER
+============================================================ */
+
+.record-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.record-header h3 {
+    margin: 0;
+}
+
+.record-id {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   RECORD STATUS
+============================================================ */
+
+.record-status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.record-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.record-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.record-status.revoked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ============================================================
+   MEDICAL RECORD DETAILS
+============================================================ */
+
+.record-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                200px,
+                1fr
+            )
+        );
+
+    gap: 12px;
+
+    margin-top: 12px;
+}
+
+.detail-item {
+    background: white;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 7px;
+
+    padding: 10px;
+}
+
+.detail-item strong {
+    display: block;
+
+    font-size: 12px;
+
+    color: #64748b;
+
+    margin-bottom: 4px;
+}
+
+.detail-item span {
+    display: block;
+
+    overflow-wrap: anywhere;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   PATIENT DASHBOARD
+============================================================ */
+
+.patient-dashboard {
+    margin-top: 25px;
+}
+
+.doctor-access {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.access-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+
+/* ============================================================
+   ACCESS LIST
+============================================================ */
+
+.access-list {
+    display: grid;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.access-item {
+    background: #f8fafc;
+
+    border: 1px solid #dce3ec;
+
+    border-radius: 8px;
+
+    padding: 12px;
+}
+
+.access-item strong {
+    display: block;
+
+    margin-bottom: 5px;
+}
+
+.access-item code {
+    margin: 5px 0;
+
+    background: #111827;
+}
+
+
+/* ============================================================
+   HOSPITAL DASHBOARD
+============================================================ */
+
+.hospital-dashboard {
+    margin-top: 25px;
+}
+
+.hospital-record-form {
+    display: grid;
+
+    gap: 10px;
+}
+
+
+/* ============================================================
+   DOCTOR DASHBOARD
+============================================================ */
+
+.doctor-dashboard {
+    margin-top: 25px;
+}
+
+.doctor-search {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* ============================================================
+   DOCTOR AUTHORIZED RECORDS
+============================================================ */
+
+.authorized-records {
+    margin-top: 20px;
+}
+
+.authorization-banner {
+    background: #ecfdf5;
+
+    border: 1px solid #bbf7d0;
+
+    color: #166534;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+}
+
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.empty-state {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 9px;
+}
+
+.empty-state h3 {
+    margin-top: 0;
+
+    color: #475569;
+}
+
+.empty-state p {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.loading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    color: #475569;
+}
+
+.spinner {
+    width: 18px;
+
+    height: 18px;
+
+    border: 3px solid #dbeafe;
+
+    border-top-color: #2563eb;
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   ALERTS
+============================================================ */
+
+.alert {
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    margin: 15px 0;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.alert-success {
+    background: #dcfce7;
+
+    border: 1px solid #bbf7d0;
+
+    color: #166534;
+}
+
+.alert-error {
+    background: #fee2e2;
+
+    border: 1px solid #fecaca;
+
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: #fef3c7;
+
+    border: 1px solid #fde68a;
+
+    color: #92400e;
+}
+
+.alert-info {
+    background: #dbeafe;
+
+    border: 1px solid #bfdbfe;
+
+    color: #1e40af;
+}
+
+
+/* ============================================================
+   ROLE BADGE
+============================================================ */
+
+.role-badge {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.role-patient {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.role-doctor {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.role-hospital {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.role-unknown {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+
+/* ============================================================
+   INFORMATION
+============================================================ */
+
+.information-grid {
+    margin: 25px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                250px,
+                1fr
+            )
+        );
+
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 12px;
+
+    border: 1px solid #dce3ec;
+}
+
+.info-card h3 {
+    margin-top: 0;
+}
+
+.info-card ul {
+    padding-left: 20px;
+}
+
+.info-card li {
+    margin: 8px 0;
+
+    color: #475569;
+}
+
+.info-card p {
+    color: #475569;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   PRIVACY
+============================================================ */
+
+.privacy-card {
+    margin: 25px 7%;
+
+    background: #fff;
+
+    border: 1px solid #dce3ec;
+
+    border-radius: 12px;
+
+    padding: 24px;
+}
+
+.privacy-card h2 {
+    margin-top: 0;
+}
+
+.privacy-card p {
+    color: #64748b;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+footer {
+    margin-top: 50px;
+
+    padding: 30px 7%;
+
+    text-align: center;
+
+    background: #102a43;
+
+    color: white;
+}
+
+footer p {
+    margin: 6px 0;
+
+    opacity: 0.85;
+}
+
+
+/* ============================================================
+   UTILITY CLASSES
+============================================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.break-word {
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 25px 5%;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .status-card {
+        margin: 20px 5%;
+
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-card {
+        margin: 20px 5%;
+    }
+
+    .registration-card {
+        margin: 20px 5%;
+    }
+
+    .dashboard {
+        margin: 20px 5%;
+
+        grid-template-columns: 1fr;
+    }
+
+    .information-grid {
+        margin: 20px 5%;
+    }
+
+    .privacy-card {
+        margin: 20px 5%;
+    }
+
+    .app > .card {
+        margin: 20px 5%;
+    }
+
+    .dashboard-card.full-width {
+        grid-column: auto;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+
+    .registration-buttons {
+        flex-direction: column;
+    }
+
+    .registration-buttons button {
+        width: 100%;
+    }
+
+    .record-header {
+        flex-direction: column;
+    }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .status-card,
+    .wallet-card,
+    .registration-card,
+    .dashboard,
+    .information-grid,
+    .privacy-card {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .wallet-card {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .access-actions {
+        flex-direction: column;
+    }
+
+    .access-actions button {
+        width: 100%;
+    }
+}

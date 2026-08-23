@@ -1,0 +1,1001 @@
+DECENTRALIZED HEALTHCARE DATA EXCHANGE
+Blockchain-Based Medical Record Access Control System
+
+============================================================
+1. PROJECT TITLE
+============================================================
+
+Decentralized Healthcare Data Exchange Using Blockchain
+
+============================================================
+2. ABSTRACT
+============================================================
+
+The Decentralized Healthcare Data Exchange is a blockchain-based
+application designed to provide secure and controlled sharing of
+medical records between patients, hospitals, and doctors.
+
+The system uses Ethereum smart contracts to manage user roles,
+medical-record metadata, and access permissions. Patients have
+control
+over which doctors are allowed to access their medical records.
+Hospitals can create medical-record entries for patients, while
+doctors can view records only when the patient has granted them
+permission.
+
+MetaMask is used for wallet authentication and transaction approval.
+The application is developed using Solidity, Hardhat, React.js, and
+Ethers.js. The system is tested on a local Hardhat blockchain network.
+
+The main objective is to demonstrate decentralized access control,
+transparency, security, and patient ownership of healthcare data.
+
+============================================================
+3. INTRODUCTION
+============================================================
+
+Traditional healthcare systems commonly store medical information in
+centralized databases. This can create problems related to data
+security, unauthorized access, lack of transparency, and interoperability.
+
+Blockchain technology provides a decentralized and tamper-resistant
+environment for managing healthcare information. Instead of allowing
+every healthcare professional to access a patient's information,
+access can be controlled through blockchain-based permissions.
+
+This project implements a basic decentralized healthcare data exchange
+system in which patients, doctors, and hospitals have different roles.
+The blockchain stores medical-record metadata and access permissions,
+while sensitive medical documents can be represented using a file hash
+and storage reference.
+
+============================================================
+4. PROBLEM STATEMENT
+============================================================
+
+Healthcare information needs to be shared between hospitals, doctors,
+and patients while maintaining privacy and access control.
+
+The traditional approach may suffer from:
+
+1. Unauthorized access to medical records.
+2. Centralized data-storage risks.
+3. Limited patient control over medical information.
+4. Difficulty tracking access permissions.
+5. Lack of transparency in record-sharing operations.
+6. Security risks associated with centralized databases.
+
+Therefore, a secure system is required in which patients can control
+who is authorized to access their medical records.
+
+============================================================
+5. OBJECTIVES
+============================================================
+
+The main objectives of the project are:
+
+1. Implement a blockchain-based healthcare data-sharing system.
+2. Register users according to their roles.
+3. Support Patient, Doctor, and Hospital roles.
+4. Allow hospitals to create medical-record entries.
+5. Allow patients to grant doctor access.
+6. Allow patients to revoke doctor access.
+7. Prevent unauthorized doctors from accessing records.
+8. Use MetaMask for wallet-based authentication.
+9. Store record metadata and file hashes on the blockchain.
+10. Demonstrate secure and transparent access control.
+
+============================================================
+6. EXISTING SYSTEM
+============================================================
+
+In a conventional healthcare system, medical records are generally
+maintained by hospitals or centralized healthcare providers.
+
+Limitations include:
+
+- Centralized storage.
+- Higher risk of a single point of failure.
+- Patient may have limited control over access.
+- Unauthorized access can be difficult to detect.
+- Different healthcare organizations may use separate systems.
+- Data sharing may require centralized intermediaries.
+
+============================================================
+7. PROPOSED SYSTEM
+============================================================
+
+The proposed system uses blockchain smart contracts to manage
+healthcare record metadata and permissions.
+
+The system contains three main roles:
+
+PATIENT
+- Registers as a patient.
+- Owns/control access to medical records.
+- Grants doctor access.
+- Revokes doctor access.
+- Checks access permissions.
+- Views available records.
+
+HOSPITAL
+- Registers as a hospital.
+- Creates medical-record entries for patients.
+- Stores record type, file hash, and storage reference.
+
+DOCTOR
+- Registers as a doctor.
+- Provides a wallet address for authorization.
+- Can view patient records only after receiving permission.
+
+============================================================
+8. SYSTEM WORKFLOW
+============================================================
+
+Account 1 → Patient
+
+        Connect MetaMask
+              |
+              v
+       Register Patient
+              |
+              v
+       Patient Dashboard
+              |
+              v
+       Grant Doctor Access
+              |
+              v
+      Doctor Gets Permission
+
+
+Account 3 → Hospital
+
+        Connect MetaMask
+              |
+              v
+       Register Hospital
+              |
+              v
+       Hospital Dashboard
+              |
+              v
+       Enter Patient Address
+              |
+              v
+       Add Medical Record
+              |
+              v
+       Blockchain Transaction
+
+
+Account 2 → Doctor
+
+        Connect MetaMask
+              |
+              v
+        Register Doctor
+              |
+              v
+        Doctor Dashboard
+              |
+              v
+       Enter Patient Address
+              |
+              v
+     Check Access Permission
+              |
+       +------+------+
+       |             |
+     DENIED        ALLOWED
+       |             |
+       v             v
+ No Record      View Record
+
+
+============================================================
+9. SYSTEM ARCHITECTURE
+============================================================
+
+                +--------------------+
+                |      Patient       |
+                |    Account #1      |
+                +---------+----------+
+                          |
+                          | Grant/Revoke
+                          | Access
+                          v
++----------------+   +---------------------+   +----------------+
+|    Hospital    |-->| Ethereum Smart      |<--|     Doctor     |
+|   Account #3   |   | Contract            |   |   Account #2   |
++----------------+   |                     |   +----------------+
+                     | User Roles          |
+                     | Medical Records     |
+                     | Access Permissions  |
+                     +----------+----------+
+                                |
+                                |
+                         Hardhat Blockchain
+                                |
+                                v
+                           MetaMask Wallet
+
+Frontend:
+React.js + Ethers.js
+
+Blockchain:
+Solidity + Hardhat
+
+Wallet:
+MetaMask
+
+
+============================================================
+10. TECHNOLOGIES USED
+============================================================
+
+Frontend:
+- React.js
+- JavaScript / JSX
+- CSS
+
+Blockchain:
+- Solidity
+- Ethereum-compatible blockchain
+- Hardhat
+
+Blockchain Interaction:
+- Ethers.js
+
+Wallet:
+- MetaMask
+
+Development Environment:
+- Visual Studio Code
+- Node.js
+- npm
+
+Testing:
+- Hardhat
+- Chai
+- Mocha
+
+Network:
+- Hardhat Local Network
+
+============================================================
+11. SOFTWARE REQUIREMENTS
+============================================================
+
+1. Node.js
+2. npm
+3. Visual Studio Code
+4. MetaMask browser extension
+5. Hardhat
+6. React.js
+7. Ethers.js
+8. Modern web browser
+
+============================================================
+12. HARDWARE REQUIREMENTS
+============================================================
+
+Minimum requirements:
+
+Processor:
+Dual-core processor or better
+
+RAM:
+4 GB or more
+
+Storage:
+At least 1 GB free space
+
+Internet:
+Required for package installation and MetaMask/network
+configuration when applicable.
+
+============================================================
+13. PROJECT STRUCTURE
+============================================================
+
+Decentralized-Healthcare-Data-Exchange/
+│
+├── contracts/
+│   └── HealthcareDataExchange.sol
+│
+├── scripts/
+│   └── deploy.js
+│
+├── test/
+│   └── HealthcareDataExchange.test.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── main.jsx
+│   │   └── ...
+│   │
+│   ├── package.json
+│   └── ...
+│
+├── hardhat.config.js
+├── package.json
+├── README.md
+└── screenshots/
+
+
+============================================================
+14. SMART CONTRACT FUNCTIONALITY
+============================================================
+
+The Solidity smart contract is responsible for managing:
+
+1. User registration.
+2. Patient registration.
+3. Doctor registration.
+4. Hospital registration.
+5. Medical-record creation.
+6. Doctor access permissions.
+7. Access verification.
+8. Access revocation.
+9. Authorized record retrieval.
+
+The smart contract acts as the trusted logic layer of the
+application.
+
+============================================================
+15. USER ROLE MANAGEMENT
+============================================================
+
+The system supports three main roles:
+
+1. PATIENT
+2. DOCTOR
+3. HOSPITAL
+
+Each connected MetaMask account can be registered with the required
+role.
+
+Example project configuration:
+
+Account #1 → Patient
+Account #2 → Doctor
+Account #3 → Hospital
+
+The frontend detects the connected wallet and displays the appropriate
+dashboard according to the registered role.
+
+============================================================
+16. MEDICAL RECORD MANAGEMENT
+============================================================
+
+A hospital can create a medical record for a registered patient.
+
+Example:
+
+Patient Wallet Address:
+Account #1 address
+
+Record Type:
+Lab Report
+
+File Hash:
+0x1111111111111111111111111111111111111111111111111111111111111111
+
+Storage Reference:
+local://medical_record_001.json
+
+The blockchain record represents the medical record through metadata
+such as:
+
+- Patient wallet address
+- Record identifier
+- Record type
+- File hash
+- Storage reference
+
+The file hash can be used to verify the integrity of an off-chain
+medical document.
+
+============================================================
+17. ACCESS CONTROL
+============================================================
+
+Access control is the main security feature of the project.
+
+Initially, an unauthorized doctor should not be able to access the
+patient's medical records.
+
+Example:
+
+Patient:
+Account #1
+
+Doctor:
+Account #2
+
+Before permission:
+
+Permission: DENIED
+
+After the patient grants Account #2 access:
+
+Permission: ALLOWED
+
+The doctor can then retrieve authorized records.
+
+If the patient revokes the permission:
+
+Permission: DENIED
+
+This demonstrates patient-controlled access.
+
+============================================================
+18. PATIENT FUNCTIONALITY
+============================================================
+
+The Patient Dashboard provides functionality for:
+
+1. View connected wallet address.
+2. View patient role.
+3. View patient records.
+4. Enter doctor wallet address.
+5. Grant doctor access.
+6. Revoke doctor access.
+7. Check doctor permission.
+8. View transaction/status messages.
+
+The patient is responsible for deciding which doctor can access
+their records.
+
+============================================================
+19. DOCTOR FUNCTIONALITY
+============================================================
+
+The Doctor Dashboard provides functionality for:
+
+1. View connected wallet address.
+2. View doctor role.
+3. Enter patient wallet address.
+4. Check access permission.
+5. Load authorized records.
+6. View records only when permission is granted.
+
+If access has not been granted, the doctor receives a denial message.
+
+Example:
+
+No authorized records.
+Patient must grant Doctor access.
+
+============================================================
+20. HOSPITAL FUNCTIONALITY
+============================================================
+
+The Hospital Dashboard provides functionality for:
+
+1. View connected wallet address.
+2. View hospital role.
+3. Enter patient wallet address.
+4. Select record type.
+5. Enter medical-record hash.
+6. Enter storage reference.
+7. Add medical record.
+8. View transaction/status information.
+
+============================================================
+21. METAMASK INTEGRATION
+============================================================
+
+MetaMask is used to connect the frontend to the blockchain.
+
+The user connects a wallet using the Connect MetaMask button.
+
+The application obtains:
+
+- Wallet address
+- Blockchain network
+- Signer
+
+The signer is used to submit blockchain transactions.
+
+Transactions such as registration, record creation, and access
+permission changes require confirmation through MetaMask.
+
+============================================================
+22. BLOCKCHAIN NETWORK
+============================================================
+
+The project is tested using the Hardhat Local Network.
+
+Example network:
+
+Hardhat Localhost
+
+Chain ID:
+
+31337
+
+The deployed smart contract address is configured in the frontend.
+
+The frontend connects to the local blockchain through MetaMask and
+Ethers.js.
+
+============================================================
+23. FRONTEND DESIGN
+============================================================
+
+The React frontend contains:
+
+1. Header
+2. Wallet connection section
+3. Role display
+4. Registration controls
+5. Patient Dashboard
+6. Doctor Dashboard
+7. Hospital Dashboard
+8. Medical-record forms
+9. Permission controls
+10. Record display section
+11. Status/error messages
+12. Disconnect wallet functionality
+
+The interface uses CSS for responsive layout, cards, buttons, forms,
+and dashboard sections.
+
+============================================================
+24. SECURITY FEATURES
+============================================================
+
+The project provides basic blockchain-based security through:
+
+1. Wallet-based identity.
+2. Smart-contract role management.
+3. Patient-controlled access.
+4. Permission verification.
+5. Unauthorized-access prevention.
+6. Blockchain transaction verification.
+7. Medical-record hash storage.
+8. Tamper-resistant blockchain metadata.
+
+The system does not expose the actual sensitive medical document
+directly through the blockchain.
+
+============================================================
+25. TESTING
+============================================================
+
+The smart contract was tested using Hardhat and Chai.
+
+Important test cases include:
+
+1. Patient registration.
+2. Doctor registration.
+3. Hospital registration.
+4. Patient access to own record.
+5. Hospital adding medical records.
+6. Patient granting doctor access.
+7. Patient revoking doctor access.
+8. Authorized doctor viewing records.
+9. Unauthorized doctor being denied.
+10. Invalid doctor address rejection.
+11. Invalid permission-view access.
+12. Role validation.
+
+The tests verify both normal and security-related behavior.
+
+============================================================
+26. FUNCTIONAL TEST CASES
+============================================================
+
+TEST CASE 1
+-----------
+Test:
+Register Patient
+
+Input:
+Account #1
+
+Expected:
+Patient registration successful.
+
+Result:
+PASS
+
+
+TEST CASE 2
+-----------
+Test:
+Register Doctor
+
+Input:
+Account #2
+
+Expected:
+Doctor registration successful.
+
+Result:
+PASS
+
+
+TEST CASE 3
+-----------
+Test:
+Register Hospital
+
+Input:
+Account #3
+
+Expected:
+Hospital registration successful.
+
+Result:
+PASS
+
+
+TEST CASE 4
+-----------
+Test:
+Hospital creates medical record
+
+Input:
+Patient Account #1
+
+Expected:
+Medical record successfully created.
+
+Result:
+PASS
+
+
+TEST CASE 5
+-----------
+Test:
+Patient grants doctor access
+
+Input:
+Doctor Account #2
+
+Expected:
+Access granted successfully.
+
+Result:
+PASS
+
+
+TEST CASE 6
+-----------
+Test:
+Authorized doctor views record
+
+Input:
+Patient Account #1
+
+Expected:
+Authorized medical record displayed.
+
+Result:
+PASS
+
+
+TEST CASE 7
+-----------
+Test:
+Unauthorized doctor views record
+
+Input:
+Doctor without permission
+
+Expected:
+Permission: DENIED
+
+Result:
+PASS
+
+
+TEST CASE 8
+-----------
+Test:
+Patient revokes doctor access
+
+Input:
+Doctor Account #2
+
+Expected:
+Access revoked successfully.
+
+Result:
+PASS
+
+
+TEST CASE 9
+-----------
+Test:
+Doctor attempts access after revocation
+
+Input:
+Account #2
+
+Expected:
+No authorized records.
+
+Result:
+PASS
+
+
+============================================================
+27. SCREENSHOTS FOR PROJECT REPORT
+============================================================
+
+The following screenshots should be included:
+
+01-Patient-Registration.png
+--------------------------------
+Shows Account #1 registered as Patient.
+
+02-Hospital-Add-Medical-Record.png
+-----------------------------------
+Shows Account #3 creating a medical record for Account #1.
+
+03-Patient-Grant-Doctor-Access.png
+----------------------------------
+Shows Account #1 granting Account #2 doctor access.
+
+04-Doctor-View-Authorized-Record.png
+------------------------------------
+Shows Account #2 successfully viewing the authorized patient record.
+
+05-Unauthorized-Access-Denied.png
+----------------------------------
+Shows that unauthorized access is rejected with a Permission DENIED
+message.
+
+============================================================
+28. EXPECTED FINAL WORKFLOW
+============================================================
+
+STEP 1:
+Connect MetaMask using Account #1.
+
+STEP 2:
+Register Account #1 as Patient.
+
+STEP 3:
+Connect Account #3.
+
+STEP 4:
+Register Account #3 as Hospital.
+
+STEP 5:
+Hospital creates a medical record for Account #1.
+
+STEP 6:
+Connect Account #1 again.
+
+STEP 7:
+Verify that the patient record is displayed.
+
+STEP 8:
+Enter Account #2 doctor address.
+
+STEP 9:
+Grant Account #2 access.
+
+STEP 10:
+Connect Account #2.
+
+STEP 11:
+Register Account #2 as Doctor.
+
+STEP 12:
+Enter Account #1 patient address.
+
+STEP 13:
+Check Access.
+
+Expected:
+
+Permission: ALLOWED
+
+STEP 14:
+Load Authorized Records.
+
+Expected:
+Patient medical record is displayed.
+
+STEP 15:
+Revoke Account #2 access from Account #1.
+
+STEP 16:
+Connect Account #2 again.
+
+STEP 17:
+Check Access.
+
+Expected:
+
+Permission: DENIED
+
+STEP 18:
+Load Authorized Records.
+
+Expected:
+
+No authorized records.
+Patient must grant Doctor access.
+
+
+============================================================
+29. ADVANTAGES
+============================================================
+
+1. Patient-controlled access.
+2. Decentralized permission management.
+3. Transparent blockchain transactions.
+4. Tamper-resistant record metadata.
+5. Wallet-based authentication.
+6. Role-based functionality.
+7. Unauthorized access prevention.
+8. Medical-record integrity verification using hashes.
+9. Reduced dependency on a single centralized authority.
+10. Demonstrates practical blockchain application in healthcare.
+
+============================================================
+30. LIMITATIONS
+============================================================
+
+The current implementation is a prototype and has some limitations:
+
+1. It is tested on a local Hardhat blockchain.
+2. Actual medical documents are not stored directly on the blockchain.
+3. The storage reference is currently suitable for demonstration.
+4. Production-grade encryption is not implemented.
+5. Identity verification is basic wallet-based registration.
+6. The system does not yet provide decentralized dispute resolution.
+7. The project does not implement multi-hospital interoperability.
+8. Production deployment would require additional security auditing.
+
+============================================================
+31. FUTURE ENHANCEMENTS
+============================================================
+
+The following features can be added in future versions:
+
+1. Public blockchain testnet deployment.
+2. IPFS-based medical-record storage.
+3. End-to-end encryption.
+4. Multi-hospital management.
+5. Patient medical-history timeline.
+6. Doctor profiles.
+7. Hospital profiles.
+8. Doctor ratings and reviews.
+9. Transaction history.
+10. Email notifications.
+11. Push notifications.
+12. Advanced patient dashboard.
+13. Advanced doctor dashboard.
+14. Multi-project/record management.
+15. Automated access-expiration.
+16. Multi-signature authorization.
+17. Emergency medical access.
+18. DAO-based healthcare governance.
+19. Decentralized identity.
+20. Multi-chain support.
+
+============================================================
+32. RESULT
+============================================================
+
+The Decentralized Healthcare Data Exchange successfully demonstrates
+a blockchain-based healthcare access-control workflow.
+
+The system allows:
+
+Patient Account #1
+        |
+        +--> Owns access control
+        |
+        +--> Grants Doctor Account #2
+        |
+        +--> Revokes Doctor Account #2
+
+Hospital Account #3
+        |
+        +--> Creates medical record
+        |
+        +--> Associates record with Patient Account #1
+
+Doctor Account #2
+        |
+        +--> Can access record after authorization
+        |
+        +--> Is denied when authorization is absent
+
+Therefore, the project successfully demonstrates secure,
+role-based and patient-controlled medical-record sharing using
+blockchain technology.
+
+============================================================
+33. CONCLUSION
+============================================================
+
+The project demonstrates how blockchain can be used to improve
+security and access control in healthcare data exchange.
+
+By using Solidity smart contracts, patients can control access to
+their medical records, hospitals can create record metadata, and
+doctors can retrieve information only after receiving authorization.
+
+The combination of React.js, Ethers.js, MetaMask, Solidity, and
+Hardhat provides a complete prototype for decentralized healthcare
+data management.
+
+The final system successfully demonstrates the core concept of
+patient-controlled medical-record access and provides a foundation
+for future development into a production-level decentralized
+healthcare platform.
+
+============================================================
+34. VIVA / INTERVIEW SUMMARY
+============================================================
+
+Project:
+Decentralized Healthcare Data Exchange
+
+Blockchain:
+Ethereum-compatible blockchain
+
+Smart Contract:
+Solidity
+
+Frontend:
+React.js
+
+Blockchain Library:
+Ethers.js
+
+Wallet:
+MetaMask
+
+Development Network:
+Hardhat Local Network
+
+Main Roles:
+Patient, Doctor, Hospital
+
+Main Security Feature:
+Patient-controlled doctor authorization
+
+Main Data Protection Concept:
+Medical-record hash and permission management on blockchain
+
+Main Testing:
+Hardhat + Chai
+
+Core Workflow:
+Hospital creates record → Patient controls access → Doctor accesses
+only when authorized.
+
+============================================================
+35. PROJECT SUMMARY
+============================================================
+
+This project is a decentralized healthcare record access-control
+application that uses blockchain smart contracts to manage users,
+medical records, and permissions.
+
+Account #1 acts as the Patient.
+Account #2 acts as the Doctor.
+Account #3 acts as the Hospital.
+
+The Hospital creates the medical record, the Patient controls access,
+and the Doctor can access the record only after authorization.
+
+The project demonstrates the practical use of blockchain for secure,
+transparent, and patient-controlled healthcare data exchange.
+
+============================================================
+END OF REPORT
+============================================================
